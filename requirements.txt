@@ -1,0 +1,63 @@
+# Ethiopian Digital ID Portal - Complete Dependencies
+
+# Core Flask Framework
+Flask==2.3.3
+Flask-JWT-Extended==4.5.2
+Flask-CORS==4.0.0
+Flask-PyMongo==2.3.0
+Flask-SQLAlchemy==3.0.5
+
+# Database
+PyMongo==4.5.0
+
+# Configuration and Environment
+python-dotenv==1.0.0
+
+# Security and Authentication
+bcrypt==4.0.1
+
+# Image Processing and Computer Vision
+Pillow==10.0.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+
+# HTTP Requests
+requests==2.31.0
+
+# CLI and Command Line Tools
+click==8.1.7
+
+# Algorand Blockchain Integration
+py-algorand-sdk==2.4.0
+cryptography==41.0.4
+
+# Additional utilities for blockchain operations
+base58==2.1.1
+pynacl==1.5.0
+qrcode==7.4.2
+
+# JSON and data handling
+python-json-logger==2.0.7
+marshmallow==3.20.1
+pydantic==1.10.12
+
+# Development and testing
+pytest==7.4.2
+pytest-asyncio==0.21.1
+
+# Production WSGI Server (optional)
+gunicorn==21.2.0
+
+# Additional utilities for production deployment
+python-dateutil==2.8.2
+pytz==2023.3
+
+# PDF Generation and ID Card Creation
+reportlab==4.0.6
+qrcode[pil]==7.4.2
+Pillow>=10.0.0
+
+# Note: The following are Python standard library modules and don't need to be installed:
+# - asyncio, json, logging, os, sys, uuid, datetime, typing
+# - subprocess, shutil, pathlib, time, random, string
+# - functools, io, base64 

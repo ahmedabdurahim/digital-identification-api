@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen">
+    <!-- Ethiopian Flag Header -->
+    <div class="w-full h-4 flex">
+        <div class="flex-1 bg-green-600"></div>
+        <div class="flex-1 bg-yellow-400"></div>
+        <div class="flex-1 bg-red-600"></div>
+    </div>
+
+    <div class="flex items-center justify-center min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    🇪🇹 Ethiopian Digital ID
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Citizen Portal - Sign in to your account
+                </p>
+            </div>
+            
+            <div class="mt-8 bg-white shadow-2xl rounded-lg p-8">
+                <form id="loginForm" class="space-y-6">
+                    <div id="alertMessage" class="hidden p-4 rounded-lg"></div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">
+                            Email Address
+                        </label>
+                        <input id="email" name="email" type="email" required
+                            class="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                            placeholder="your.email@example.com">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">
+                            Password
+                        </label>
+                        <input id="password" name="password" type="password" required
+                            class="mt-1 appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    </div>
+
+                    <div>
+                        <button type="submit"
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            Sign in
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="text-center text-sm text-gray-500">
+                <p>Don't have an account? Contact your local government office.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const alertMessage = document.getElementById('alertMessage');
+            
+            try {
+                const response = await fetch('/portal/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Store token in localStorage
+                    localStorage.setItem('access_token', data.access_token);
+                    
+                    alertMessage.className = 'p-4 rounded-lg bg-green-100 text-green-700';
+                    alertMessage.textContent = 'Login successful! Redirecting...';
+                    alertMessage.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        window.location.href = '/portal/dashboard';
+                    }, 1000);
+                } else {
+                    alertMessage.className = 'p-4 rounded-lg bg-red-100 text-red-700';
+                    alertMessage.textContent = data.error || 'Login failed';
+                    alertMessage.classList.remove('hidden');
+                }
+            } catch (error) {
+                alertMessage.className = 'p-4 rounded-lg bg-red-100 text-red-700';
+                alertMessage.textContent = 'An error occurred. Please try again.';
+                alertMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html> 
